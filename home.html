@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOSS PAGAWA</title>
+  <style>
+    :root {
+      --green: #147a35;
+      --green-dark: #0c5428;
+      --green-soft: #5f9a72;
+      --lime: #58b82e;
+      --yellow: #ffc72c;
+      --ink: #20251f;
+      --panel: #f4f4ef;
+      --muted: #74786f;
+      --line: #e2e5dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #263029;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button {
+      cursor: pointer;
+      transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease;
+    }
+
+    @media (hover: hover) {
+      button:not(:disabled):hover {
+        filter: brightness(1.07) saturate(1.08);
+        box-shadow: 0 0 0 2px rgba(20,122,53,.14), 0 0 10px rgba(20,122,53,.24);
+      }
+    }
+
+    button:not(:disabled):active {
+      transform: scale(.96);
+      filter: brightness(.96);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
+      button:not(:disabled):active { transform: none; }
+    }
+
+    .shell {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #eef1e8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .screen.active { display: flex; }
+
+    .splash, .language, .role, .login {
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+      background: var(--lime);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      padding: 0;
+      border-radius: 14px;
+      background: #fff;
+      background-image: url("boss-pagawa-logo.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(255,255,255,.85);
+      overflow: hidden;
+    }
+
+    .brand-name {
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 31px;
+      line-height: .9;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 0 rgba(0,0,0,.12);
+    }
+
+    .brand-tagline {
+      margin-top: 6px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .welcome-card {
+      width: 100%;
+      min-height: 520px;
+      border-radius: 28px;
+      border: 6px solid #1f2621;
+      background: #0d5530;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 0 0 2px #4f9a65;
+    }
+
+    .welcome-card .brand-mark {
+      width: 112px;
+      height: 112px;
+      flex-basis: 112px;
+      border-radius: 26px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 16px;
+    }
+
+    .welcome-card .brand-name { font-size: 38px; }
+    .welcome-card .brand-tagline { width: 230px; font-size: 14px; }
+
+    .choice-card {
+      width: 100%;
+      max-width: 340px;
+      background: #0d5530;
+      border: 6px solid #1f2621;
+      border-radius: 26px;
+      padding: 38px 28px 28px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .choice-card .brand-mark {
+      width: 88px;
+      height: 88px;
+      flex-basis: 88px;
+      margin: 0 auto 12px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+    }
+
+    .choice-card h1, .choice-card h2 { margin: 0 0 18px; }
+    .choice-card h2 { font-size: 22px; }
+
+    .option {
+      width: 100%;
+      height: 48px;
+      margin: 8px 0;
+      border: 0;
+      border-radius: 5px;
+      background: #eef1e8;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .option.selected {
+      background: #fff;
+      outline: 3px solid var(--yellow);
+    }
+
+    .option.primary {
+      background: #ffbd36;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .role-card {
+      width: 100%;
+      max-width: 340px;
+      background: #0d5530;
+      border: 6px solid #1f2621;
+      border-radius: 26px;
+      padding: 26px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .role-card .brand-mark {
+      width: 82px;
+      height: 82px;
+      flex-basis: 82px;
+      margin: 0 auto 10px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 19px;
+    }
+
+    .role-card h2 { margin: 8px 0 18px; font-size: 22px; }
+
+    .field {
+      width: 100%;
+      height: 48px;
+      margin: 8px 0;
+      border: 1px solid #dfe4d8;
+      border-radius: 7px;
+      padding: 0 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 340px;
+      background: #0d5530;
+      border: 6px solid #1f2621;
+      border-radius: 26px;
+      padding: 18px 22px 24px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .login-card .brand-mark {
+      width: 76px;
+      height: 76px;
+      flex-basis: 76px;
+      margin: 0 auto 8px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 17px;
+    }
+
+    #loginLogo {
+      display: block;
+      padding: 0;
+    }
+
+    .login-card h2 { margin: 8px 0 2px; }
+    .login-card p { margin: 0 0 14px; font-size: 12px; }
+    .login-card .field { margin: 6px 0; }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle button {
+      position: absolute;
+      right: 8px;
+      top: 18px;
+      border: 0;
+      background: transparent;
+      color: #6a6f64;
+      font-size: 12px;
+    }
+
+    .login-submit {
+      height: 44px;
+      width: 100%;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 7px;
+      background: #fff;
+      color: #5d6257;
+      font-weight: 800;
+    }
+
+    .back-link {
+      margin-top: 14px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .app { background: #edf0e8; }
+
+    .topbar {
+      height: 84px;
+      background: linear-gradient(135deg, #4b9a5d, #0e6231);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-brand { display: flex; align-items: center; gap: 8px; }
+    .topbar-brand .brand-mark {
+      width: 48px;
+      height: 48px;
+      flex-basis: 48px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 11px;
+    }
+    .topbar-brand strong {
+      display: block;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 19px;
+    }
+    .topbar-brand span { font-size: 10px; }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #d8e7d7;
+      color: #165c30;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+      font-weight: 800;
+    }
+
+    .content {
+      flex: 1;
+      padding: 14px 14px 92px;
+      min-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 10px;
+    }
+    .section-title h2 { margin: 0; font-size: 19px; }
+    .section-title button {
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .profile-card, .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(31,51,35,.05);
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+    }
+    .profile-card .avatar { width: 58px; height: 58px; flex: 0 0 58px; font-size: 20px; }
+    .profile-card strong { display: block; font-size: 15px; }
+    .profile-card small { color: var(--muted); }
+    .profile-card .edit-profile { margin-left: auto; border: 0; color: var(--green); background: transparent; }
+    .worker-update:empty { display: none; }
+
+    .yellow-btn, .green-btn {
+      border: 0;
+      border-radius: 7px;
+      height: 44px;
+      padding: 0 16px;
+      font-weight: 800;
+    }
+    .yellow-btn { background: var(--yellow); color: #fff; }
+    .green-btn { background: var(--green); color: #fff; }
+
+    .full-btn { width: 100%; }
+
+    .card { padding: 12px; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .card-header strong { font-size: 14px; }
+    .card-header small { color: var(--muted); }
+    .status {
+      padding: 5px 8px;
+      border-radius: 20px;
+      background: #edf5ea;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .card p { margin: 6px 0; font-size: 13px; color: #555b51; line-height: 1.35; }
+
+    .tag {
+      display: inline-block;
+      background: #edf1e8;
+      color: #566050;
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin: 4px 4px 4px 0;
+      font-size: 11px;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: #fff;
+      border-top: 1px solid #dfe3d9;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      padding: 6px 4px 8px;
+      z-index: 20;
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: #697064;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+    }
+    .nav-item .nav-icon {
+      font-size: 18px;
+      width: 38px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+    }
+    .nav-item.active { color: var(--green); font-weight: 800; }
+    .nav-item.active .nav-icon { background: #e5efe3; }
+
+    .message-layout { display: grid; gap: 8px; }
+    .chat-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-head { padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 800; }
+    .chat-messages { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble {
+      max-width: 78%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #eef2e9;
+      font-size: 13px;
+    }
+    .bubble.me { align-self: flex-end; background: #dcead9; }
+    .chat-input { display: flex; border-top: 1px solid var(--line); padding: 8px; gap: 6px; }
+    .chat-input input { flex: 1; height: 38px; border: 1px solid var(--line); border-radius: 20px; padding: 0 12px; }
+    .chat-input button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--green); color: #fff; }
+
+    .form-card .field {
+      background: #fff;
+      border: 1px solid var(--line);
+      margin: 8px 0;
+    }
+    textarea.field { height: 90px; resize: none; padding-top: 12px; }
+
+    .action-row { display: flex; gap: 8px; margin-top: 8px; }
+    .action-row button { flex: 1; height: 38px; border: 0; border-radius: 6px; font-weight: 800; }
+    .accept { background: #dfead9; color: var(--green); }
+    .deny { background: #f1dddd; color: #9b3d3d; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .stat strong { display: block; color: var(--green); font-size: 20px; }
+    .stat span { font-size: 10px; color: var(--muted); }
+
+    .review-stars { color: #d8a800; letter-spacing: 1px; }
+    .rating-control { display: flex; gap: 4px; margin: 8px 0; }
+    .rating-star {
+      padding: 2px;
+      border: 0;
+      background: transparent;
+      color: #b9bdb3;
+      font-size: 30px;
+      line-height: 1;
+    }
+    .rating-star.selected { color: #d8a800; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translate(-50%, 20px);
+      background: #20251f;
+      color: #fff;
+      border-radius: 24px;
+      padding: 10px 16px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-height: 760px) {
+      .welcome-card { min-height: 590px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="screen splash active" id="splash">
+      <div class="welcome-card">
+        <button class="brand-mark" type="button" aria-label="Refresh page"></button>
+        <div class="brand-name">BOSS PAGAWA!</div>
+        <div class="brand-tagline">Manggagawa at nagpapagawa,<br>mas madaling magtagpo!</div>
+      </div>
+    </section>
+
+    <section class="screen language" id="language">
+      <div class="choice-card">
+        <button class="brand-mark" type="button" aria-label="Refresh page"></button>
+        <div class="brand-name" style="font-size:24px">BOSS PAGAWA!</div>
+        <div class="brand-tagline">Manggagawa at nagpapagawa,<br>mas madaling magtagpo!</div>
+        <h2 id="languageHeading">Select Language</h2>
+        <button class="option" data-language="Tagalog"><span>🇵🇭</span> TAGALOG</button>
+        <button class="option" data-language="English"><span>🇺🇸</span> ENGLISH</button>
+        <button class="option primary" id="languageConfirm">CONFIRM</button>
+      </div>
+    </section>
+
+    <section class="screen role" id="role">
+      <div class="role-card">
+        <button class="brand-mark" type="button" aria-label="Refresh page"></button>
+        <div class="brand-name" style="font-size:24px">BOSS PAGAWA!</div>
+        <div class="brand-tagline">Manggagawa at nagpapagawa,<br>mas madaling magtagpo!</div>
+        <h2 id="roleHeading">Select a Role</h2>
+        <button class="option" data-role="worker">MANGGAGAWA</button>
+        <button class="option" data-role="consumer">NAGPAPAGAWA</button>
+        <button class="back-link" id="changeLanguage">Change Language</button>
+      </div>
+    </section>
+
+    <section class="screen login" id="login">
+      <div class="login-card">
+        <button class="brand-mark" id="loginLogo" type="button" aria-label="Refresh page"></button>
+        <div class="brand-name" style="font-size:20px">BOSS PAGAWA!</div>
+        <h2 id="loginTitle">Worker Login</h2>
+        <p id="loginSubtitle">Enter your password to continue as a worker.</p>
+        <input class="field" id="loginName" type="text" placeholder="Username" autocomplete="username">
+        <div class="password-toggle">
+          <input class="field" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" id="showPassword">Show</button>
+        </div>
+        <button class="login-submit" id="loginSubmit">ENTER</button>
+        <button class="back-link" id="loginBack">Back</button>
+      </div>
+    </section>
+
+    <section class="screen app" id="app">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <button class="brand-mark" type="button" aria-label="Refresh page"></button>
+          <div><strong>BOSS PAGAWA!</strong><span id="topRole">Worker</span></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="languageBtn" aria-label="Change language">🌐</button>
+          <button class="icon-btn" id="notificationBtn" aria-label="Notifications">🔔</button>
+          <button class="avatar" id="logoutBtn" title="Log out">BP</button>
+        </div>
+      </header>
+
+      <div class="content" id="appContent"></div>
+
+      <nav class="bottom-nav" id="bottomNav"></nav>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+    const validRoles = new Set(["worker", "consumer", "admin"]);
+    const validScreens = new Set(["language", "login", "role", "app"]);
+    const validViews = new Set([
+      "workerHome", "workerWork", "workerStatus", "workerMessages", "workerProfile",
+      "consumerHome", "consumerWorkers", "consumerMessages", "consumerListing", "consumerReviews",
+      "adminHome", "adminReviews", "adminUsers", "adminReports", "adminMenu"
+    ]);
+    const savedScreen = localStorage.getItem("bossPagawaScreen");
+    const savedRole = localStorage.getItem("bossPagawaRole");
+    const savedView = localStorage.getItem("bossPagawaView");
+    const savedReturnAfterLanguage = localStorage.getItem("bossPagawaReturnAfterLanguage");
+    let selectedLanguage = localStorage.getItem("bossPagawaLanguage") === "Tagalog" ? "Tagalog" : "English";
+    let currentRole = validRoles.has(savedRole) ? savedRole : "";
+    let activeView = currentRole && validViews.has(savedView) && savedView.startsWith(currentRole)
+      ? savedView
+      : "";
+    let returnAfterLanguage = ["login", "role", "app"].includes(savedReturnAfterLanguage)
+      ? savedReturnAfterLanguage
+      : "login";
+    let workerStatus = "Available";
+    let workerUpdate = "";
+    let workerName = "Karmen Magpapagawa";
+    let jobListing = {
+      title: "Repair Kitchen Sink",
+      category: "Plumbing",
+      description: "Kitchen sink needs repair.",
+      budget: "800"
+    };
+    let reviewRating = 0;
+
+    const tagalog = {
+      "Select Language": "Pumili ng Wika",
+      "CONFIRM": "KUMPIRMAHIN",
+      "Select a Role": "Pumili ng Uri ng Account",
+      "MANGGAGAWA": "MANGGAGAWA",
+      "NAGPAPAGAWA": "NAGPAPAGAWA",
+      "Change Language": "Palitan ang Wika",
+      "Worker": "Manggagawa",
+      "Consumer": "Nagpapagawa",
+      "Admin": "Admin",
+      "Login": "Mag-login",
+      "Log in to continue.": "Mag-login upang magpatuloy.",
+      "Refresh page": "I-refresh ang pahina",
+      "Invalid admin username or password.": "Mali ang username o password ng admin.",
+      "Username": "Username",
+      "Password": "Password",
+      "Show": "Ipakita",
+      "Hide": "Itago",
+      "ENTER": "MAGPATULOY",
+      "Back": "Bumalik",
+      "Notifications": "Mga Abiso",
+      "Log out": "Mag-log out",
+      "Log Out": "Mag-log out",
+      "Home": "Tahanan",
+      "Work": "Trabaho",
+      "Status": "Katayuan",
+      "Messages": "Mga Mensahe",
+      "Profile": "Aking Profile",
+      "Workers": "Mga Manggagawa",
+      "Listing": "Anunsyo",
+      "Reviews": "Mga Review",
+      "Menu": "Menu",
+      "Worker Dashboard": "Dashboard ng Manggagawa",
+      "Consumer Dashboard": "Dashboard ng Nagpapagawa",
+      "Admin Dashboard": "Dashboard ng Admin",
+      "Available": "Handa sa Trabaho",
+      "Edit": "I-edit",
+      "Find Work": "Maghanap ng Trabaho",
+      "Available Work": "Mga Trabahong Bukas",
+      "Barangay Hall": "Bulwagan ng Barangay",
+      "Repair Kitchen Sink": "Pagkukumpuni ng Lababo sa Kusina",
+      "House Cleaning": "Paglilinis ng Bahay",
+      "Plumbing": "Pagtutubero",
+      "Cleaning": "Paglilinis",
+      "Accept": "Tanggapin",
+      "Decline": "Tanggihan",
+      "Status Update": "Pag-update ng Katayuan",
+      "Current Job": "Kasalukuyang Trabaho",
+      "Job Status": "Katayuan ng Trabaho",
+      "Working": "Kasalukuyang Nagtatrabaho",
+      "Done": "Tapos na",
+      "Add an update...": "Maglagay ng update...",
+      "Update": "I-update",
+      "Plumber": "Tubero",
+      "Skills": "Mga Kasanayan",
+      "Repair": "Pagkukumpuni",
+      "Description": "Paglalarawan",
+      "Post a Job": "Mag-post ng Trabaho",
+      "Recommended Workers": "Mga Inirerekomendang Manggagawa",
+      "Nearby": "Malapit sa Iyo",
+      "Find Workers": "Maghanap ng Manggagawa",
+      "Electrical": "Elektrisidad",
+      "Message": "Mag-message",
+      "Work Chat": "Usapan tungkol sa Trabaho",
+      "Hello! I am ready for the job.": "Kumusta! Handa na po ako sa trabaho.",
+      "Thank you. See you later.": "Salamat. Magkita tayo mamaya.",
+      "Type a message": "Mag-type ng mensahe",
+      "Edit Job Listing": "I-edit ang Anunsyo ng Trabaho",
+      "Job title": "Pamagat ng trabaho",
+      "Kitchen sink needs repair.": "Kailangang kumpunihin ang lababo sa kusina.",
+      "Budget": "Badyet",
+      "Save Listing": "I-save ang Anunsyo",
+      "Leave a Review": "Mag-iwan ng Review",
+      "Write a review": "Magsulat ng review",
+      "Submit Review": "Isumite ang Review",
+      "Rate your experience": "I-rate ang iyong karanasan",
+      "Please choose a rating and write a review.": "Pumili ng rating at magsulat ng review.",
+      "Your review has been submitted.": "Naipadala na ang iyong review.",
+      "Please complete all job details and enter a budget greater than zero.": "Kumpletuhin ang detalye ng trabaho at maglagay ng badyet na higit sa zero.",
+      "1 star": "1 bituin",
+      "2 stars": "2 bituin",
+      "3 stars": "3 bituin",
+      "4 stars": "4 bituin",
+      "5 stars": "5 bituin",
+      "Users": "Mga User",
+      "Check Reviews": "Suriin ang mga Review",
+      "Approve": "Aprubahan",
+      "Remove": "Alisin",
+      "Job Posts": "Mga Anunsyo ng Trabaho",
+      "Posted by John Doe": "Inilathala ni John Doe",
+      "Dismiss": "Balewalain",
+      "Reports": "Mga Ulat",
+      "Unfair review": "Hindi patas na review",
+      "Report for a submitted review.": "Ulat tungkol sa isinumiteng review.",
+      "Recent Activity": "Kamakailang Aktibidad",
+      "3 users registered today.": "May 3 user na nagparehistro ngayong araw.",
+      "Admin account": "Account ng Admin",
+      "Please enter a username and password.": "Ilagay ang username at password.",
+      "No new notifications.": "Walang bagong abiso.",
+      "Listing saved.": "Nai-save ang anunsyo.",
+      "Review submitted.": "Naipadala ang review.",
+      "Status updated.": "Na-update ang katayuan.",
+      "Accepted": "Tinanggap",
+      "Declined": "Tinanggihan",
+      "Approved": "Inaprubahan",
+      "Removed": "Inalis",
+      "Dismissed": "Binalewala",
+      "English": "Ingles",
+      "Tagalog": "Tagalog",
+      "Select Job": "Pumili ng Trabaho",
+      "Enter your name:": "Ilagay ang pangalan:",
+      "Maria did a clean and careful job.": "Malinis at maayos ang trabaho ni Maria.",
+      "John was quick and courteous.": "Mabilis at magalang si John.",
+      "Jobs": "Mga Trabaho",
+      "Poblacion": "Poblacion",
+      "Plumbing · Cleaning": "Pagtutubero · Paglilinis",
+      "Electrical · Repair": "Elektrisidad · Pagkukumpuni"
+    };
+
+    function t(text) {
+      return selectedLanguage === "Tagalog" ? (tagalog[text] || text) : text;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function localizeMarkup(markup) {
+      if (selectedLanguage !== "Tagalog") return markup;
+      const template = document.createElement("template");
+      template.innerHTML = markup;
+      const dictionary = Object.entries(tagalog).sort((a, b) => b[0].length - a[0].length);
+      const translate = text => dictionary.reduce((output, [english, translation]) => {
+        const escaped = english.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const phrase = new RegExp("(^|[^A-Za-z0-9_])" + escaped + "(?=$|[^A-Za-z0-9_])", "g");
+        return output.replace(phrase, (match, prefix) => prefix + translation);
+      }, text);
+      const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) walker.currentNode.textContent = translate(walker.currentNode.textContent);
+      template.content.querySelectorAll("[placeholder], [title], [aria-label]").forEach(element => {
+        ["placeholder", "title", "aria-label"].forEach(attribute => {
+          if (element.hasAttribute(attribute)) element.setAttribute(attribute, translate(element.getAttribute(attribute)));
+        });
+      });
+      return template.innerHTML;
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = selectedLanguage === "Tagalog" ? "tl" : "en";
+      $$(".brand-tagline").forEach(node => {
+        node.innerHTML = selectedLanguage === "Tagalog"
+          ? "Manggagawa at nagpapagawa,<br>mas madaling magtagpo!"
+          : "Connecting workers and clients<br>with ease!";
+      });
+      $("#languageHeading").textContent = t("Select Language");
+      $("#languageConfirm").textContent = t("CONFIRM");
+      $("#roleHeading").textContent = t("Select a Role");
+      $$("[data-role]").forEach(button => {
+        button.textContent = t(button.dataset.role === "worker" ? "MANGGAGAWA" : "NAGPAPAGAWA");
+      });
+      $("#changeLanguage").textContent = t("Change Language");
+      $("#loginTitle").textContent = t("Login");
+      $("#loginSubtitle").textContent = t("Log in to continue.");
+      const roleNames = { worker: t("Worker"), consumer: t("Consumer"), admin: t("Admin") };
+      $$(".brand-mark").forEach(logo => logo.setAttribute("aria-label", t("Refresh page")));
+      $("#loginName").placeholder = t("Username");
+      $("#loginPassword").placeholder = t("Password");
+      $("#showPassword").textContent = $("#loginPassword").type === "password" ? t("Show") : t("Hide");
+      $("#loginSubmit").textContent = t("ENTER");
+      $("#loginBack").textContent = t("Back");
+      $("#languageBtn").setAttribute("aria-label", t("Change Language"));
+      $("#notificationBtn").setAttribute("aria-label", t("Notifications"));
+      $("#logoutBtn").title = t("Log out");
+      if (currentRole) $("#topRole").textContent = roleNames[currentRole];
+    }
+
+    function showScreen(id) {
+      $$(".screen").forEach(screen => screen.classList.remove("active"));
+      $("#" + id).classList.add("active");
+      localStorage.setItem("bossPagawaScreen", id);
+      if (currentRole) localStorage.setItem("bossPagawaRole", currentRole);
+      else localStorage.removeItem("bossPagawaRole");
+      if (activeView) localStorage.setItem("bossPagawaView", activeView);
+      else localStorage.removeItem("bossPagawaView");
+    }
+
+    function setReturnAfterLanguage(screen) {
+      returnAfterLanguage = screen;
+      localStorage.setItem("bossPagawaReturnAfterLanguage", screen);
+    }
+
+    setTimeout(() => {
+      applyStaticTranslations();
+      const savedLanguage = $$("[data-language]").find(button => button.dataset.language === selectedLanguage);
+      if (savedLanguage) savedLanguage.classList.add("selected");
+      const screenToRestore = savedScreen === "app" && currentRole
+        ? "app"
+        : validScreens.has(savedScreen) && savedScreen !== "app"
+          ? savedScreen
+          : "language";
+      if (screenToRestore === "app") openApp(currentRole);
+      else showScreen(screenToRestore);
+    }, 900);
+
+    $$("[data-language]").forEach(button => {
+      button.addEventListener("click", () => {
+        $$("[data-language]").forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+        selectedLanguage = button.dataset.language;
+        localStorage.setItem("bossPagawaLanguage", selectedLanguage);
+        applyStaticTranslations();
+        if (currentRole && $("#app").classList.contains("active")) {
+          openApp(currentRole);
+        }
+      });
+    });
+
+    $("#languageConfirm").addEventListener("click", () => {
+      showScreen(returnAfterLanguage);
+      if (returnAfterLanguage === "app" && currentRole) openApp(currentRole);
+    });
+
+    $("#changeLanguage").addEventListener("click", () => {
+      setReturnAfterLanguage("role");
+      showScreen("language");
+    });
+
+    $$("[data-role]").forEach(button => {
+      button.addEventListener("click", () => {
+        openApp(button.dataset.role);
+      });
+    });
+
+    $("#showPassword").addEventListener("click", () => {
+      const password = $("#loginPassword");
+      password.type = password.type === "password" ? "text" : "password";
+      $("#showPassword").textContent = password.type === "password" ? t("Show") : t("Hide");
+    });
+
+    $("#loginBack").addEventListener("click", () => showScreen("language"));
+    $("#loginSubmit").addEventListener("click", () => {
+      const username = $("#loginName").value;
+      const password = $("#loginPassword").value;
+      if (!username.trim() || !password.trim()) {
+        toast(t("Please enter a username and password."));
+        return;
+      }
+      if (username === "MRT_ADMINS" || password === "ADMINISTRATOR") {
+        if (username === "MRT_ADMINS" && password === "ADMINISTRATOR") {
+          $("#loginName").value = "";
+          $("#loginPassword").value = "";
+          openApp("admin");
+        } else {
+          toast(t("Invalid admin username or password."));
+        }
+        return;
+      }
+      $("#loginName").value = "";
+      $("#loginPassword").value = "";
+      showScreen("role");
+    });
+
+    let buttonAudioContext;
+
+    document.addEventListener("click", event => {
+      if (!event.isTrusted || !(event.target instanceof Element)) return;
+      const button = event.target.closest("button");
+      if (!button || button.disabled) return;
+      playButtonSound();
+    }, true);
+
+    document.addEventListener("click", event => {
+      if (!event.isTrusted || !(event.target instanceof Element)) return;
+      if (event.target.closest(".brand-mark")) {
+        setTimeout(() => window.location.reload(), 80);
+      }
+    }, true);
+
+    function playButtonSound() {
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) return;
+      if (!buttonAudioContext) buttonAudioContext = new AudioContextConstructor();
+
+      const playTone = () => {
+        const now = buttonAudioContext.currentTime;
+        const oscillator = buttonAudioContext.createOscillator();
+        const gain = buttonAudioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(660, now);
+        oscillator.frequency.exponentialRampToValueAtTime(500, now + 0.06);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+        oscillator.connect(gain);
+        gain.connect(buttonAudioContext.destination);
+        oscillator.addEventListener("ended", () => {
+          oscillator.disconnect();
+          gain.disconnect();
+        }, { once: true });
+        oscillator.start(now);
+        oscillator.stop(now + 0.06);
+      };
+
+      if (buttonAudioContext.state !== "running") {
+        buttonAudioContext.resume().then(playTone).catch(error => {
+          console.error("Unable to resume audio for button feedback.", error);
+        });
+      } else {
+        playTone();
+      }
+    }
+
+    function toast(message) {
+      const node = $("#toast");
+      node.textContent = message;
+      node.classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => node.classList.remove("show"), 1800);
+    }
+
+    $("#notificationBtn").addEventListener("click", () => toast(t("No new notifications.")));
+    $("#languageBtn").addEventListener("click", () => {
+      setReturnAfterLanguage("app");
+      showScreen("language");
+    });
+    $("#logoutBtn").addEventListener("click", () => {
+      $("#loginName").value = "";
+      $("#loginPassword").value = "";
+      activeView = "";
+      currentRole = "";
+      setReturnAfterLanguage("login");
+      showScreen("login");
+    });
+
+    function openApp(role) {
+      const viewToRestore = currentRole === role ? activeView : "";
+      const fieldState = {};
+      if (currentRole === role) {
+        $$("#appContent input, #appContent textarea, #appContent select").forEach(field => {
+          if (!field.id) return;
+          fieldState[field.id] = field.tagName === "SELECT"
+            ? { selectedIndex: field.selectedIndex }
+            : { value: field.value };
+        });
+      }
+      currentRole = role;
+      showScreen("app");
+      $("#topRole").textContent = t(role.charAt(0).toUpperCase() + role.slice(1));
+      applyStaticTranslations();
+      if (role === "worker") renderWorker();
+      if (role === "consumer") renderConsumer();
+      if (role === "admin") renderAdmin();
+      Object.entries(fieldState).forEach(([id, state]) => {
+        const field = $("#" + id);
+        if (!field) return;
+        if (id === "listingTitle" &&
+            [jobListing.title, tagalog[jobListing.title] || jobListing.title].includes(state.value)) return;
+        if (id === "listingDescription" &&
+            [jobListing.description, tagalog[jobListing.description] || jobListing.description].includes(state.value)) return;
+        if ("selectedIndex" in state) field.selectedIndex = state.selectedIndex;
+        else field.value = state.value;
+      });
+      if (viewToRestore && $("#" + viewToRestore)) switchView(viewToRestore);
+      else activeView = role + "Home";
+      localStorage.setItem("bossPagawaView", activeView);
+    }
+
+    function switchView(name) {
+      $$(".view").forEach(view => view.classList.remove("active"));
+      $("#" + name)?.classList.add("active");
+      $$(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.view === name));
+      activeView = name;
+      localStorage.setItem("bossPagawaView", activeView);
+    }
+
+    function renderNav(items) {
+      $("#bottomNav").innerHTML = items.map((item, index) =>
+        `<button class="nav-item ${index === 0 ? "active" : ""}" data-view="${item.view}">
+          <span class="nav-icon">${item.icon}</span><span>${t(item.label)}</span>
+        </button>`
+      ).join("");
+      $$(".nav-item", $("#bottomNav")).forEach(item =>
+        item.addEventListener("click", () => switchView(item.dataset.view))
+      );
+    }
+
+    function renderWorker() {
+      renderNav([
+        { icon: "⌂", label: "Home", view: "workerHome" },
+        { icon: "▣", label: "Work", view: "workerWork" },
+        { icon: "◷", label: "Status", view: "workerStatus" },
+        { icon: "▱", label: "Messages", view: "workerMessages" },
+        { icon: "☰", label: "Profile", view: "workerProfile" }
+      ]);
+
+      $("#appContent").innerHTML = localizeMarkup(`
+        <div class="view active" id="workerHome">
+          <div class="section-title"><h2>Worker Dashboard</h2></div>
+          <div class="profile-card">
+            <div class="avatar">KM</div>
+            <div><strong class="worker-name">${escapeHTML(workerName)}</strong><small>${t(workerStatus)}</small></div>
+            <button class="edit-profile">Edit</button>
+          </div>
+          <div class="card worker-update">${escapeHTML(workerUpdate)}</div>
+          <button class="green-btn full-btn" id="findWork">Find Work</button>
+        </div>
+
+        <div class="view" id="workerWork">
+          <div class="section-title"><h2>Available Work</h2></div>
+          <div class="card">
+            <div class="card-header"><div><strong>John Doe</strong><br><small>Barangay Hall</small></div><span class="status">Available</span></div>
+            <p><b id="listedJobTitle"></b></p>
+            <p id="listedJobDescription"></p>
+            <span class="tag" id="listedJobCategory"></span><span class="tag" id="listedJobBudget"></span>
+            <div class="action-row"><button class="accept" data-action="Accepted">Accept</button><button class="deny" data-action="Declined">Decline</button></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><strong>Maria Santos</strong><br><small>Poblacion</small></div><span class="status">Available</span></div>
+            <p><b>House Cleaning</b></p>
+            <span class="tag">Cleaning</span><span class="tag">₱1,500</span>
+            <div class="action-row"><button class="accept" data-action="Accepted">Accept</button><button class="deny" data-action="Declined">Decline</button></div>
+          </div>
+        </div>
+
+        <div class="view" id="workerStatus">
+          <div class="section-title"><h2>Status Update</h2></div>
+          <div class="card form-card">
+            <label><b>Current Job</b></label>
+            <select class="field" id="jobStatusSelect">
+              <option id="currentJobOption"></option><option>House Cleaning</option>
+            </select>
+            <label><b>Job Status</b></label>
+            <select class="field" id="jobStatus">
+              <option>Available</option><option>Working</option><option>Done</option>
+            </select>
+            <textarea class="field" id="statusUpdateInput" placeholder="Add an update...">${escapeHTML(workerUpdate)}</textarea>
+            <button class="green-btn full-btn" id="updateStatus">Update</button>
+          </div>
+        </div>
+
+        <div class="view" id="workerMessages">
+          ${messageView()}
+        </div>
+
+        <div class="view" id="workerProfile">
+          <div class="section-title"><h2>Profile</h2></div>
+          <div class="profile-card"><div class="avatar">KM</div><div><strong class="worker-name">${escapeHTML(workerName)}</strong><small>Plumber</small></div></div>
+          <div class="card"><p><b>Skills</b></p><span class="tag">Plumbing</span><span class="tag">Repair</span><span class="tag">Cleaning</span></div>
+        </div>`);
+
+      bindCommonActions();
+      $("#jobStatus").value = t(workerStatus);
+      $("#listedJobTitle").textContent = t(jobListing.title);
+      $("#listedJobDescription").textContent = t(jobListing.description);
+      $("#listedJobCategory").textContent = t(jobListing.category);
+      $("#listedJobBudget").textContent = "₱" + jobListing.budget;
+      $("#currentJobOption").textContent = t(jobListing.title);
+      $("#currentJobOption").value = jobListing.title;
+    }
+
+    function renderConsumer() {
+      renderNav([
+        { icon: "⌂", label: "Home", view: "consumerHome" },
+        { icon: "⌕", label: "Workers", view: "consumerWorkers" },
+        { icon: "▱", label: "Messages", view: "consumerMessages" },
+        { icon: "✎", label: "Listing", view: "consumerListing" },
+        { icon: "★", label: "Reviews", view: "consumerReviews" }
+      ]);
+
+      $("#appContent").innerHTML = localizeMarkup(`
+        <div class="view active" id="consumerHome">
+          <div class="section-title"><h2>Consumer Dashboard</h2></div>
+          <button class="yellow-btn full-btn" id="postJob">Post a Job</button>
+          <div class="card">
+            <div class="card-header"><strong>Recommended Workers</strong><small>Nearby</small></div>
+            <p><b>Karmen Magpapagawa</b><br>Plumbing · Cleaning</p>
+          </div>
+        </div>
+
+        <div class="view" id="consumerWorkers">
+          <div class="section-title"><h2>Find Workers</h2></div>
+          <div class="card"><div class="card-header"><strong>Karmen Magpapagawa</strong><span class="status">Available</span></div><p>Plumbing · Cleaning</p><button class="green-btn" data-message="Karmen">Message</button></div>
+          <div class="card"><div class="card-header"><strong>John Santos</strong><span class="status">Available</span></div><p>Electrical · Repair</p><button class="green-btn" data-message="John">Message</button></div>
+        </div>
+
+        <div class="view" id="consumerMessages">${messageView()}</div>
+
+        <div class="view" id="consumerListing">
+          <div class="section-title"><h2>Edit Job Listing</h2></div>
+          <div class="card form-card">
+            <input class="field" id="listingTitle" placeholder="Job title">
+            <select class="field" id="listingCategory"><option value="Plumbing">Plumbing</option><option value="Cleaning">Cleaning</option><option value="Electrical">Electrical</option></select>
+            <textarea class="field" id="listingDescription" placeholder="Description"></textarea>
+            <input class="field" id="listingBudget" type="number" min="0" step="1" placeholder="Budget">
+            <button class="green-btn full-btn" id="saveListing">Save Listing</button>
+          </div>
+        </div>
+
+        <div class="view" id="consumerReviews">
+          <div class="section-title"><h2>Leave a Review</h2></div>
+          <div class="card">
+            <strong>Karmen Magpapagawa</strong>
+            <div class="rating-control" role="group" aria-label="Rate your experience">
+              <button class="rating-star" type="button" data-rating="1" aria-label="1 star">★</button>
+              <button class="rating-star" type="button" data-rating="2" aria-label="2 stars">★</button>
+              <button class="rating-star" type="button" data-rating="3" aria-label="3 stars">★</button>
+              <button class="rating-star" type="button" data-rating="4" aria-label="4 stars">★</button>
+              <button class="rating-star" type="button" data-rating="5" aria-label="5 stars">★</button>
+            </div>
+            <textarea class="field" id="reviewText" placeholder="Write a review"></textarea>
+            <div id="submittedReviews"></div>
+            <button class="yellow-btn full-btn" id="submitReview">Submit Review</button>
+          </div>
+        </div>`);
+
+      $("#listingTitle").value = t(jobListing.title);
+      $("#listingCategory").value = jobListing.category;
+      $("#listingDescription").value = t(jobListing.description);
+      $("#listingBudget").value = jobListing.budget;
+      $$("[data-rating]").forEach(star =>
+        star.classList.toggle("selected", Number(star.dataset.rating) <= reviewRating)
+      );
+      bindCommonActions();
+    }
+
+    function renderAdmin() {
+      renderNav([
+        { icon: "⌂", label: "Home", view: "adminHome" },
+        { icon: "▣", label: "Reviews", view: "adminReviews" },
+        { icon: "♙", label: "Users", view: "adminUsers" },
+        { icon: "!", label: "Reports", view: "adminReports" },
+        { icon: "☰", label: "Menu", view: "adminMenu" }
+      ]);
+
+      $("#appContent").innerHTML = localizeMarkup(`
+        <div class="view active" id="adminHome">
+          <div class="section-title"><h2>Admin Dashboard</h2></div>
+          <div class="stats">
+            <div class="stat"><strong>12</strong><span>Users</span></div>
+            <div class="stat"><strong>8</strong><span>Jobs</span></div>
+            <div class="stat"><strong>3</strong><span>Reviews</span></div>
+          </div>
+          <div class="card"><strong>Recent Activity</strong><p>3 users registered today.</p></div>
+        </div>
+
+        <div class="view" id="adminReviews">
+          <div class="section-title"><h2>Check Reviews</h2></div>
+          <div class="card"><strong>Maria Santos</strong><p><span class="review-stars">★★★★★</span><br>Maria did a clean and careful job.</p><div class="action-row"><button class="accept" data-action="Approved">Approve</button><button class="deny" data-action="Removed">Remove</button></div></div>
+          <div class="card"><strong>John Doe</strong><p><span class="review-stars">★★★★★</span><br>John was quick and courteous.</p><div class="action-row"><button class="accept" data-action="Approved">Approve</button><button class="deny" data-action="Removed">Remove</button></div></div>
+        </div>
+
+        <div class="view" id="adminUsers">
+          <div class="section-title"><h2>Job Posts</h2></div>
+          <div class="card"><div class="card-header"><strong>Repair Kitchen Sink</strong><small>Posted by John Doe</small></div><p>Plumbing · ₱800</p><div class="action-row"><button class="accept" data-action="Approved">Approve</button><button class="deny" data-action="Dismissed">Dismiss</button></div></div>
+        </div>
+
+        <div class="view" id="adminReports">
+          <div class="section-title"><h2>Reports</h2></div>
+          <div class="card"><strong>Unfair review</strong><p>Report for a submitted review.</p><div class="action-row"><button class="accept" data-action="Accepted">Accept</button><button class="deny" data-action="Dismissed">Dismiss</button></div></div>
+        </div>
+
+        <div class="view" id="adminMenu">
+          <div class="section-title"><h2>Menu</h2></div>
+          <div class="card"><p>Admin account</p><button class="green-btn full-btn" id="adminLogout">Log Out</button></div>
+        </div>`);
+
+      bindCommonActions();
+    }
+
+    function messageView() {
+      return `
+        <div class="section-title"><h2>Messages</h2></div>
+        <div class="chat-box">
+          <div class="chat-head">Work Chat</div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="bubble">Hello! I am ready for the job.</div>
+            <div class="bubble me">Thank you. See you later.</div>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <input id="chatInput" placeholder="Type a message">
+            <button type="submit">➤</button>
+          </form>
+        </div>`;
+    }
+
+    function bindCommonActions() {
+      $$("#chatForm").forEach(form => form.addEventListener("submit", event => {
+        event.preventDefault();
+        const input = $("#chatInput");
+        if (!input.value.trim()) return;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble me";
+        bubble.textContent = input.value.trim();
+        $("#chatMessages").appendChild(bubble);
+        input.value = "";
+      }));
+
+      $$("[data-action]").forEach(button => button.addEventListener("click", () => {
+        const card = button.closest(".card");
+        const action = button.dataset.action;
+        if (card && (action === "Removed" || action === "Dismissed")) {
+          card.remove();
+        } else if (card) {
+          const status = card.querySelector(".status");
+          if (status) {
+            status.textContent = t(action);
+          } else {
+            const badge = document.createElement("span");
+            badge.className = "status";
+            badge.textContent = t(action);
+            card.querySelector(".card-header")?.appendChild(badge);
+          }
+          card.querySelector(".action-row")?.remove();
+        }
+        toast(t(action));
+      }));
+      $$("[data-message]").forEach(button => button.addEventListener("click", () => switchView("consumerMessages")));
+      $("#findWork")?.addEventListener("click", () => switchView("workerWork"));
+      $("#postJob")?.addEventListener("click", () => switchView("consumerListing"));
+      $("#saveListing")?.addEventListener("click", () => {
+        const enteredTitle = $("#listingTitle").value.trim();
+        const category = $("#listingCategory").value;
+        const enteredDescription = $("#listingDescription").value.trim();
+        const budget = $("#listingBudget").value.trim();
+        if (!enteredTitle || !enteredDescription || !budget || Number(budget) <= 0) {
+          toast(t("Please complete all job details and enter a budget greater than zero."));
+          return;
+        }
+        const title = enteredTitle === t(jobListing.title) ? jobListing.title : enteredTitle;
+        const description = enteredDescription === t(jobListing.description) ? jobListing.description : enteredDescription;
+        jobListing = { title, category, description, budget };
+        toast(t("Listing saved."));
+      });
+      $$("[data-rating]").forEach(button => button.addEventListener("click", () => {
+        reviewRating = Number(button.dataset.rating);
+        $$("[data-rating]").forEach(star =>
+          star.classList.toggle("selected", Number(star.dataset.rating) <= reviewRating)
+        );
+      }));
+      $("#submitReview")?.addEventListener("click", () => {
+        const review = $("#reviewText").value.trim();
+        if (!reviewRating || !review) {
+          toast(t("Please choose a rating and write a review."));
+          return;
+        }
+        const card = document.createElement("div");
+        card.className = "card";
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+        stars.textContent = "★".repeat(reviewRating) + "☆".repeat(5 - reviewRating);
+        const text = document.createElement("p");
+        text.textContent = review;
+        card.append(stars, text);
+        $("#submittedReviews").prepend(card);
+        $("#reviewText").value = "";
+        toast(t("Your review has been submitted."));
+      });
+      $("#updateStatus")?.addEventListener("click", () => {
+        const selectedStatus = $("#jobStatus").value;
+        workerStatus = selectedLanguage === "Tagalog"
+          ? (Object.entries(tagalog).find(([, translated]) => translated === selectedStatus)?.[0] || selectedStatus)
+          : selectedStatus;
+        workerUpdate = $("#statusUpdateInput").value.trim();
+        const statusLabel = $("#workerHome .profile-card small");
+        if (statusLabel) statusLabel.textContent = t(workerStatus);
+        const updateLabel = $("#workerHome .worker-update");
+        if (updateLabel) updateLabel.textContent = workerUpdate;
+        toast(t("Status updated."));
+      });
+      $$(".edit-profile").forEach(button => button.addEventListener("click", () => {
+        const updatedName = prompt(selectedLanguage === "Tagalog" ? "Ilagay ang pangalan:" : "Enter your name:", workerName);
+        if (!updatedName || !updatedName.trim()) return;
+        workerName = updatedName.trim();
+        $$(".worker-name").forEach(name => name.textContent = workerName);
+      }));
+      $("#adminLogout")?.addEventListener("click", () => $("#logoutBtn").click());
+    }
+  </script>
+</body>
+</html>
+
