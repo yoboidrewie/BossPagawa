@@ -734,6 +734,7 @@
           <button class="auth-provider" type="button" id="googleLogin">G Magpatuloy sa Google</button>
           <button class="auth-provider" type="button" id="emailLogin" aria-expanded="false">✉ Magpatuloy gamit ang Email</button>
           <div class="auth-notice" id="authNotice" role="status" aria-live="polite"></div>
+          <p class="auth-privacy-note" id="authPrivacyNote"></p>
           <form id="authForm" hidden>
             <div id="signupNameField" hidden>
               <label for="loginName">Full name</label>
@@ -788,6 +789,8 @@
       updateProfile
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
+      addDoc,
+      collection,
       doc,
       getDoc,
       getFirestore,
@@ -878,6 +881,8 @@
       "Use Google or email for Firebase sign-in.": "Gamitin ang Google o email para mag-login sa Firebase.",
       "Demo accounts are disabled. Use a Firebase account to continue.": "Hindi pinagana ang demo account. Gumamit ng Firebase account upang magpatuloy.",
       "Sign in with your Firebase admin email and password.": "Mag-login gamit ang Firebase admin email at password.",
+      "Successful sign-ins and sign-ups are logged with provider and timestamp. Passwords are never stored.": "Itinatala sa Firebase ang matagumpay na pag-login at pag-sign up, pati ang provider at oras. Hindi kailanman iniimbak ang password.",
+      "Login activity could not be saved. Check the Firestore rules.": "Hindi na-save ang aktibidad sa pag-login. Suriin ang Firestore rules.",
       "Could not load your account profile. Check your connection and try again.": "Hindi ma-load ang profile. Suriin ang koneksyon at subukan muli.",
       "Profile could not be saved. Check your Firestore rules and try again.": "Hindi na-save ang profile. Suriin ang Firestore rules at subukan muli.",
       "Refresh page": "I-refresh ang pahina",
@@ -1053,6 +1058,7 @@
       $("#emailLogin").textContent = "✉ Magpatuloy gamit ang Email";
       $("#demoLogin").textContent = "Subukan gamit ang demo account";
       $("#adminLogin").textContent = "Admin login";
+      $("#authPrivacyNote").textContent = t("Successful sign-ins and sign-ups are logged with provider and timestamp. Passwords are never stored.");
       if (!$("#authNotice").classList.contains("error")) {
         $("#authNotice").textContent = t(firebaseConfigured
             ? "Use Google or email for Firebase sign-in."
@@ -1234,6 +1240,19 @@
       return role;
     }
 
+    async function recordAuthEvent(user, action, provider) {
+      try {
+        await addDoc(collection(db, "users", user.uid, "authEvents"), {
+          action,
+          provider,
+          createdAt: serverTimestamp()
+        });
+      } catch (error) {
+        console.error("Unable to record the authentication event in Firestore.", error);
+        toast(t("Login activity could not be saved. Check the Firestore rules."));
+      }
+    }
+
     $("#changeLoginRole").addEventListener("click", toggleLoginRole);
     $("#themeToggle").addEventListener("click", () => {
       loginTheme = loginTheme === "dark" ? "light" : "dark";
@@ -1256,6 +1275,7 @@
         const credential = await signInWithPopup(auth, new GoogleAuthProvider());
         user = credential.user;
         const profileSnapshot = await getDoc(doc(db, "users", user.uid));
+        const action = profileSnapshot.exists() ? "sign_in" : "sign_up";
         if (profileSnapshot.exists()) {
           const role = profileSnapshot.data().role;
           if (!["worker", "consumer", "admin"].includes(role)) {
@@ -1269,6 +1289,7 @@
           profileNeedsRole = false;
           openApp(selectedRole);
         }
+        await recordAuthEvent(user, action, "google.com");
       } catch (error) {
         console.error("Google authentication failed.", error);
         if (user && profileNeedsRole) {
@@ -1315,6 +1336,7 @@
           user = credential.user;
           await updateProfile(user, { displayName });
           await saveProfile(user, selectedRole, displayName);
+          await recordAuthEvent(user, "sign_up", "password");
           openApp(selectedRole);
         } else {
           const credential = await signInWithEmailAndPassword(auth, email, password);
@@ -1332,6 +1354,7 @@
             throw new Error("Account profile has an invalid role. Contact an administrator.");
           }
           if (!profileSnapshot.exists()) await saveProfile(user, role);
+          await recordAuthEvent(user, "sign_in", "password");
           openApp(role);
         }
         $("#authForm").reset();

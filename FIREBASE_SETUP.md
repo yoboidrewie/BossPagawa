@@ -23,3 +23,9 @@ timestamps. The rules let each signed-in user read only their own profile and
 prevent users from changing their account type. Admin roles must be assigned
 through a trusted Firebase Admin SDK environment; never put service-account
 credentials in this static site or repository.
+
+Each successful sign-in and sign-up also creates an append-only record in
+`users/{uid}/authEvents/{eventId}` with the method (`password` or `google.com`)
+and a server timestamp. Users can read only their own event records. Passwords
+and OAuth tokens are never written to Firestore. Republish the updated rules
+after adding this event collection.
