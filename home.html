@@ -79,8 +79,6 @@
       background: var(--lime);
     }
 
-    .login { background: linear-gradient(#8fc66b, #3f9a58); }
-
     .brand {
       display: flex;
       align-items: center;
@@ -234,185 +232,57 @@
 
     .login-card {
       width: 100%;
-      background: #f4f4ef;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 8px 0;
-      color: var(--ink);
-      text-align: left;
-    }
-
-    .login-screen-content {
-      width: 100%;
-      max-width: 480px;
+      max-width: 340px;
+      background: #0d5530;
+      border: 6px solid #1f2621;
+      border-radius: 26px;
+      padding: 18px 22px 24px;
+      color: #fff;
       text-align: center;
-      color: #fff;
     }
 
-    .login-screen-content > img {
-      width: 84px;
-      height: 84px;
-      object-fit: cover;
-      border-radius: 16px;
+    .login-card .brand-mark {
+      width: 76px;
+      height: 76px;
+      flex-basis: 76px;
+      margin: 0 auto 8px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 17px;
     }
 
-    .login-screen-content > h2 { margin: 4px 0; }
-    .login-screen-content > p { margin: 0 0 8px; font-size: 15px; }
-    .login-tools { margin-bottom: 8px; }
-    .login-tools .pill { margin-left: auto; }
-
-    .auth-provider {
+    #loginLogo {
       display: block;
-      width: 100%;
-      min-height: 44px;
-      margin: 8px 0;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink);
-      text-align: left;
-      font-weight: 700;
+      padding: 0;
     }
 
-    .auth-provider em {
-      float: right;
-      margin-top: 2px;
-      padding: 1px 5px;
-      border: 1px solid var(--yellow);
-      border-radius: 4px;
-      color: #7a5a00;
-      font-size: 10px;
-      font-style: normal;
-    }
-
-    .auth-demo {
-      display: block;
-      width: 100%;
-      min-height: 44px;
-      margin: 8px 0;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 10px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .auth-role-change {
-      min-height: 36px;
-      padding: 6px 12px;
-      border: 1px solid #fff;
-      border-radius: 8px;
-      background: rgba(255,255,255,.25);
-      color: #fff;
-    }
-
-    .auth-tabs {
-      display: flex;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .auth-tabs button {
-      flex: 1;
-      min-height: 44px;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .auth-tabs button.active {
-      border-bottom-color: var(--yellow);
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .login-card label {
-      display: block;
-      margin: 10px 0 4px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .login-card .field {
-      height: 46px;
-      margin: 0;
-      border-color: var(--line);
-    }
-
-    .auth-notice {
-      margin: 8px 0;
-      padding: 10px;
-      border-radius: 8px;
-      background: #e1e8f0;
-      color: #37506b;
-      font-size: 14px;
-      text-align: left;
-      overflow-wrap: anywhere;
-    }
-
-    .auth-notice.error {
-      background: #fbe0dc;
-      color: #8c241d;
-    }
-
-    .auth-submit {
-      height: 46px;
-      width: 100%;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .auth-submit:disabled {
-      cursor: wait;
-      opacity: .65;
-    }
-
-    #login[data-theme="dark"] .login-card {
-      border-color: #38423b;
-      background: #232a25;
-      color: #eef2ee;
-    }
-
-    #login[data-theme="dark"] .auth-provider {
-      border-color: #38423b;
-      background: #232a25;
-      color: #eef2ee;
-    }
-
-    #login[data-theme="dark"] .auth-tabs button { color: #a9b4ac; }
-    #login[data-theme="dark"] .auth-tabs button.active { color: #f3d77a; }
-    #login[data-theme="dark"] .auth-notice {
-      background: #2c3a48;
-      color: #b9d0e8;
-    }
-
-    #login[data-theme="dark"] .auth-notice.error {
-      background: #4d2420;
-      color: #ffb3ab;
-    }
+    .login-card h2 { margin: 8px 0 2px; }
+    .login-card p { margin: 0 0 14px; font-size: 12px; }
+    .login-card .field { margin: 6px 0; }
 
     .password-toggle {
       position: relative;
-      margin-top: 4px;
     }
-
-    #loginPassword { padding-right: 58px; }
 
     .password-toggle button {
       position: absolute;
       right: 8px;
-      top: 7px;
+      top: 18px;
       border: 0;
       background: transparent;
       color: #6a6f64;
       font-size: 12px;
+    }
+
+    .login-submit {
+      height: 44px;
+      width: 100%;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 7px;
+      background: #fff;
+      color: #5d6257;
+      font-weight: 800;
     }
 
     .back-link {
@@ -721,37 +591,18 @@
     </section>
 
     <section class="screen login" id="login">
-      <div class="login-screen-content">
-        <div class="r login-tools"><button class="pill" id="themeToggle" type="button">☾ Dark</button></div>
-        <img src="boss-pagawa-logo.png" alt="Boss Pagawa logo">
-        <h2 id="loginTitle">Maligayang pagbabalik</h2>
-        <p id="loginRole"><span id="loginRoleName">MANGGAGAWA</span> · <button class="auth-role-change" id="changeLoginRole" type="button">Palitan</button></p>
-        <div class="login-card">
-          <div class="auth-tabs" role="tablist" aria-label="Account access">
-            <button type="button" id="loginTab" class="active" role="tab" aria-selected="true">Login</button>
-            <button type="button" id="signupTab" role="tab" aria-selected="false">Sign Up</button>
-          </div>
-          <button class="auth-provider" type="button" id="googleLogin">G Magpatuloy sa Google</button>
-          <button class="auth-provider" type="button" id="emailLogin" aria-expanded="false">✉ Magpatuloy gamit ang Email</button>
-          <div class="auth-notice" id="authNotice" role="status" aria-live="polite"></div>
-          <p class="auth-privacy-note" id="authPrivacyNote"></p>
-          <form id="authForm" hidden>
-            <div id="signupNameField" hidden>
-              <label for="loginName">Full name</label>
-              <input class="field" id="loginName" type="text" autocomplete="name" maxlength="80">
-            </div>
-            <label for="loginEmail">Email</label>
-            <input class="field" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
-            <label for="loginPassword">Password</label>
-            <div class="password-toggle">
-              <input class="field" id="loginPassword" type="password" autocomplete="current-password" minlength="6" required>
-              <button type="button" id="showPassword">Show</button>
-            </div>
-            <button class="auth-submit" id="loginSubmit" type="submit">Log in</button>
-          </form>
-          <button class="auth-demo" id="demoLogin" type="button">Subukan gamit ang demo account</button>
+      <div class="login-card">
+        <button class="brand-mark" id="loginLogo" type="button" aria-label="Refresh page"></button>
+        <div class="brand-name" style="font-size:20px">BOSS PAGAWA!</div>
+        <h2 id="loginTitle">Worker Login</h2>
+        <p id="loginSubtitle">Enter your password to continue as a worker.</p>
+        <input class="field" id="loginName" type="text" placeholder="Username" autocomplete="username">
+        <div class="password-toggle">
+          <input class="field" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" id="showPassword">Show</button>
         </div>
-        <p><button class="lnk" id="adminLogin" type="button" style="color:#fff">Admin login</button></p>
+        <button class="login-submit" id="loginSubmit">ENTER</button>
+        <button class="back-link" id="loginBack">Back</button>
       </div>
     </section>
 
@@ -776,43 +627,7 @@
     <div class="toast" id="toast"></div>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      createUserWithEmailAndPassword,
-      getAuth,
-      GoogleAuthProvider,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      signInWithPopup,
-      signOut,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      addDoc,
-      collection,
-      doc,
-      getDoc,
-      getFirestore,
-      serverTimestamp,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBfHV3EgeXQIxx9S1gwkWtd5In7zXbkdw8",
-      authDomain: "bosspagawa.firebaseapp.com",
-      projectId: "bosspagawa",
-      storageBucket: "bosspagawa.firebasestorage.app",
-      messagingSenderId: "982272708221",
-      appId: "1:982272708221:web:f204974c536f0510706b14"
-    };
-    const firebaseConfigured = Object.values(firebaseConfig).every(value =>
-      value && !value.startsWith("YOUR_")
-    );
-    const firebaseApp = firebaseConfigured ? initializeApp(firebaseConfig) : null;
-    const auth = firebaseApp ? getAuth(firebaseApp) : null;
-    const db = firebaseApp ? getFirestore(firebaseApp) : null;
-
+  <script>
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -827,22 +642,12 @@
     const savedRole = localStorage.getItem("bossPagawaRole");
     const savedView = localStorage.getItem("bossPagawaView");
     const savedReturnAfterLanguage = localStorage.getItem("bossPagawaReturnAfterLanguage");
-    const savedSelectedRole = localStorage.getItem("bossPagawaSelectedRole");
     let selectedLanguage = localStorage.getItem("bossPagawaLanguage") === "Tagalog" ? "Tagalog" : "English";
     let currentRole = validRoles.has(savedRole) ? savedRole : "";
-    let selectedRole = ["worker", "consumer"].includes(savedSelectedRole)
-      ? savedSelectedRole
-      : savedRole === "consumer" ? "consumer" : "worker";
-    let currentUser = null;
-    let authMode = "login";
-    let authLoadFailed = false;
-    let loginTheme = localStorage.getItem("bossPagawaTheme") === "dark" ? "dark" : "light";
-    let resolveAuthReady;
-    const authReady = new Promise(resolve => { resolveAuthReady = resolve; });
     let activeView = currentRole && validViews.has(savedView) && savedView.startsWith(currentRole)
       ? savedView
       : "";
-    let returnAfterLanguage = ["login", "app"].includes(savedReturnAfterLanguage)
+    let returnAfterLanguage = ["login", "role", "app"].includes(savedReturnAfterLanguage)
       ? savedReturnAfterLanguage
       : "login";
     let workerStatus = "Available";
@@ -868,23 +673,6 @@
       "Admin": "Admin",
       "Login": "Mag-login",
       "Log in to continue.": "Mag-login upang magpatuloy.",
-      "Welcome back": "Maligayang pagbabalik",
-      "Log in": "Mag-login",
-      "Sign up": "Mag-sign up",
-      "Full name": "Buong pangalan",
-      "Email": "Email",
-      "Password": "Password",
-      "Change": "Palitan",
-      "Please choose an account type first.": "Pumili muna ng uri ng account.",
-      "Firebase is not configured. Follow FIREBASE_SETUP.md to connect this app.": "Hindi pa naka-configure ang Firebase. Sundin ang FIREBASE_SETUP.md para ikonekta ang app.",
-      "Firebase email sign-in is not configured yet.": "Hindi pa naka-configure ang Firebase para sa email login.",
-      "Use Google or email for Firebase sign-in.": "Gamitin ang Google o email para mag-login sa Firebase.",
-      "Demo accounts are disabled. Use a Firebase account to continue.": "Hindi pinagana ang demo account. Gumamit ng Firebase account upang magpatuloy.",
-      "Sign in with your Firebase admin email and password.": "Mag-login gamit ang Firebase admin email at password.",
-      "Successful sign-ins and sign-ups are logged with provider and timestamp. Passwords are never stored.": "Itinatala sa Firebase ang matagumpay na pag-login at pag-sign up, pati ang provider at oras. Hindi kailanman iniimbak ang password.",
-      "Login activity could not be saved. Check the Firestore rules.": "Hindi na-save ang aktibidad sa pag-login. Suriin ang Firestore rules.",
-      "Could not load your account profile. Check your connection and try again.": "Hindi ma-load ang profile. Suriin ang koneksyon at subukan muli.",
-      "Profile could not be saved. Check your Firestore rules and try again.": "Hindi na-save ang profile. Suriin ang Firestore rules at subukan muli.",
       "Refresh page": "I-refresh ang pahina",
       "Invalid admin username or password.": "Mali ang username o password ng admin.",
       "Username": "Username",
@@ -1040,34 +828,15 @@
         button.textContent = t(button.dataset.role === "worker" ? "MANGGAGAWA" : "NAGPAPAGAWA");
       });
       $("#changeLanguage").textContent = t("Change Language");
-      $("#loginTitle").textContent = "Maligayang pagbabalik";
-      $("#loginRoleName").textContent = selectedRole
-        ? selectedRole === "worker" ? "MANGGAGAWA" : "NAGPAPAGAWA"
-        : "";
-      $("#changeLoginRole").textContent = t("Change");
+      $("#loginTitle").textContent = t("Login");
+      $("#loginSubtitle").textContent = t("Log in to continue.");
       const roleNames = { worker: t("Worker"), consumer: t("Consumer"), admin: t("Admin") };
       $$(".brand-mark").forEach(logo => logo.setAttribute("aria-label", t("Refresh page")));
-      $("#loginTab").textContent = "Login";
-      $("#signupTab").textContent = "Sign Up";
-      $("#signupNameField").querySelector("label").textContent = t("Full name");
-      $("#authForm label[for='loginEmail']").textContent = t("Email");
-      $("#authForm label[for='loginPassword']").textContent = t("Password");
+      $("#loginName").placeholder = t("Username");
       $("#loginPassword").placeholder = t("Password");
       $("#showPassword").textContent = $("#loginPassword").type === "password" ? t("Show") : t("Hide");
-      $("#loginSubmit").textContent = t(authMode === "signup" ? "Sign up" : "Log in");
-      $("#emailLogin").textContent = "✉ Magpatuloy gamit ang Email";
-      $("#demoLogin").textContent = "Subukan gamit ang demo account";
-      $("#adminLogin").textContent = "Admin login";
-      $("#authPrivacyNote").textContent = t("Successful sign-ins and sign-ups are logged with provider and timestamp. Passwords are never stored.");
-      if (!$("#authNotice").classList.contains("error")) {
-        $("#authNotice").textContent = t(firebaseConfigured
-            ? "Use Google or email for Firebase sign-in."
-          : "Firebase email sign-in is not configured yet.");
-      }
-      if (!firebaseConfigured && !$("#authNotice").classList.contains("error")) {
-        $("#authNotice").textContent = t("Firebase is not configured. Follow FIREBASE_SETUP.md to connect this app.");
-      }
-      updateLoginTheme();
+      $("#loginSubmit").textContent = t("ENTER");
+      $("#loginBack").textContent = t("Back");
       $("#languageBtn").setAttribute("aria-label", t("Change Language"));
       $("#notificationBtn").setAttribute("aria-label", t("Notifications"));
       $("#logoutBtn").title = t("Log out");
@@ -1089,21 +858,17 @@
       localStorage.setItem("bossPagawaReturnAfterLanguage", screen);
     }
 
-    setTimeout(async () => {
-      await authReady;
+    setTimeout(() => {
       applyStaticTranslations();
       const savedLanguage = $$("[data-language]").find(button => button.dataset.language === selectedLanguage);
       if (savedLanguage) savedLanguage.classList.add("selected");
-      const screenToRestore = authLoadFailed
-        ? "login"
-        : currentUser
+      const screenToRestore = savedScreen === "app" && currentRole
         ? "app"
         : validScreens.has(savedScreen) && savedScreen !== "app"
-          ? savedScreen === "role" ? "login" : savedScreen
+          ? savedScreen
           : "language";
-      if (currentUser && currentRole) openApp(currentRole);
-      else if (currentUser) showScreen("role");
-      else showScreen(screenToRestore === "app" ? "login" : screenToRestore);
+      if (screenToRestore === "app") openApp(currentRole);
+      else showScreen(screenToRestore);
     }, 900);
 
     $$("[data-language]").forEach(button => {
@@ -1120,33 +885,18 @@
     });
 
     $("#languageConfirm").addEventListener("click", () => {
-      const nextScreen = returnAfterLanguage === "app" && !currentUser
-        ? "login"
-        : returnAfterLanguage;
-      showScreen(nextScreen);
-      if (nextScreen === "app" && currentRole) openApp(currentRole);
+      showScreen(returnAfterLanguage);
+      if (returnAfterLanguage === "app" && currentRole) openApp(currentRole);
     });
 
     $("#changeLanguage").addEventListener("click", () => {
-      setReturnAfterLanguage("login");
+      setReturnAfterLanguage("role");
       showScreen("language");
     });
 
     $$("[data-role]").forEach(button => {
       button.addEventListener("click", () => {
-        const role = button.dataset.role;
-        if (!["worker", "consumer"].includes(role)) return;
-        selectedRole = role;
-        localStorage.setItem("bossPagawaSelectedRole", role);
-        if (currentUser) {
-          saveProfile(currentUser, role).then(openApp).catch(error => {
-            console.error("Unable to save the account profile.", error);
-            toast(authErrorMessage(error));
-          });
-          return;
-        }
-        setAuthMode("login");
-        showScreen("login");
+        openApp(button.dataset.role);
       });
     });
 
@@ -1156,219 +906,27 @@
       $("#showPassword").textContent = password.type === "password" ? t("Show") : t("Hide");
     });
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isSignup = mode === "signup";
-      $("#signupNameField").hidden = !isSignup;
-      $("#loginName").required = isSignup;
-      $("#loginPassword").autocomplete = isSignup ? "new-password" : "current-password";
-      $("#loginTab").classList.toggle("active", !isSignup);
-      $("#signupTab").classList.toggle("active", isSignup);
-      $("#loginTab").setAttribute("aria-selected", String(!isSignup));
-      $("#signupTab").setAttribute("aria-selected", String(isSignup));
-      $("#loginSubmit").textContent = t(isSignup ? "Sign up" : "Log in");
-      $("#authNotice").classList.remove("error");
-      $("#authNotice").textContent = t(firebaseConfigured
-        ? "Use Google or email for Firebase sign-in."
-        : "Firebase is not configured. Follow FIREBASE_SETUP.md to connect this app.");
-    }
-
-    function updateLoginTheme() {
-      $("#login").dataset.theme = loginTheme;
-      $("#themeToggle").textContent = `☾ ${loginTheme === "dark" ? "Light" : "Dark"}`;
-    }
-
-    function showEmailForm() {
-      $("#authForm").hidden = false;
-      $("#emailLogin").setAttribute("aria-expanded", "true");
-      $("#loginEmail").focus();
-    }
-
-    function toggleLoginRole() {
-      selectedRole = selectedRole === "worker" ? "consumer" : "worker";
-      localStorage.setItem("bossPagawaSelectedRole", selectedRole);
-      $("#loginRoleName").textContent = selectedRole === "worker" ? "MANGGAGAWA" : "NAGPAPAGAWA";
-    }
-
-    function showAuthMessage(message) {
-      $("#authNotice").classList.remove("error");
-      $("#authNotice").textContent = message;
-    }
-
-    function showAuthError(message) {
-      $("#authNotice").classList.add("error");
-      $("#authNotice").textContent = message;
-    }
-
-    function authErrorMessage(error) {
-      const messages = {
-        "auth/email-already-in-use": "That email is already registered. Log in instead.",
-        "auth/invalid-credential": "The email or password is incorrect.",
-        "auth/invalid-email": "Enter a valid email address.",
-        "auth/weak-password": "Choose a password with at least 6 characters.",
-        "auth/too-many-requests": "Too many attempts. Please wait and try again.",
-        "auth/network-request-failed": "Network error. Check your connection and try again.",
-        "auth/operation-not-allowed": "Email/password sign-in is not enabled in Firebase.",
-        "auth/unauthorized-domain": "This site is not authorized for Firebase sign-in. Add its domain in Firebase Authentication settings.",
-        "auth/popup-blocked": "Your browser blocked the Google sign-in popup. Allow popups and try again.",
-        "auth/popup-closed-by-user": "The Google sign-in window was closed before completing sign-in.",
-        "auth/cancelled-popup-request": "A Google sign-in window is already open.",
-        "permission-denied": "Firestore denied the profile request. Check the deployed rules."
-      };
-      return messages[error.code] || error.message || "Authentication failed. Please try again.";
-    }
-
-    async function saveProfile(user, role, displayName = user.displayName || "") {
-      if (!db || !user.email || !["worker", "consumer"].includes(role)) {
-        throw new Error("A valid Firebase account and account type are required.");
-      }
-      const profileRef = doc(db, "users", user.uid);
-      const profileSnapshot = await getDoc(profileRef);
-      const name = displayName.trim() || profileSnapshot.data()?.displayName || user.displayName || user.email;
-      const profileData = {
-        uid: user.uid,
-        email: user.email,
-        displayName: name,
-        role,
-        updatedAt: serverTimestamp()
-      };
-      if (profileSnapshot.exists()) {
-        await setDoc(profileRef, profileData, { merge: true });
-      } else {
-        await setDoc(profileRef, { ...profileData, createdAt: serverTimestamp() });
-      }
-      return role;
-    }
-
-    async function recordAuthEvent(user, action, provider) {
-      try {
-        await addDoc(collection(db, "users", user.uid, "authEvents"), {
-          action,
-          provider,
-          createdAt: serverTimestamp()
-        });
-      } catch (error) {
-        console.error("Unable to record the authentication event in Firestore.", error);
-        toast(t("Login activity could not be saved. Check the Firestore rules."));
-      }
-    }
-
-    $("#changeLoginRole").addEventListener("click", toggleLoginRole);
-    $("#themeToggle").addEventListener("click", () => {
-      loginTheme = loginTheme === "dark" ? "light" : "dark";
-      localStorage.setItem("bossPagawaTheme", loginTheme);
-      updateLoginTheme();
-    });
-    $("#loginTab").addEventListener("click", () => setAuthMode("login"));
-    $("#signupTab").addEventListener("click", () => setAuthMode("signup"));
-    $("#emailLogin").addEventListener("click", showEmailForm);
-    $("#googleLogin").addEventListener("click", async event => {
-      const button = event.currentTarget;
-      if (!firebaseConfigured || !auth || !db) {
-        showAuthError(t("Firebase is not configured. Follow FIREBASE_SETUP.md to connect this app."));
-        return;
-      }
-      button.disabled = true;
-      let user = null;
-      let profileNeedsRole = false;
-      try {
-        const credential = await signInWithPopup(auth, new GoogleAuthProvider());
-        user = credential.user;
-        const profileSnapshot = await getDoc(doc(db, "users", user.uid));
-        const action = profileSnapshot.exists() ? "sign_in" : "sign_up";
-        if (profileSnapshot.exists()) {
-          const role = profileSnapshot.data().role;
-          if (!["worker", "consumer", "admin"].includes(role)) {
-            throw new Error("Account profile has an invalid role. Contact an administrator.");
-          }
-          selectedRole = role === "admin" ? "worker" : role;
-          openApp(role);
-        } else {
-          profileNeedsRole = true;
-          await saveProfile(user, selectedRole, user.displayName || user.email);
-          profileNeedsRole = false;
-          openApp(selectedRole);
-        }
-        await recordAuthEvent(user, action, "google.com");
-      } catch (error) {
-        console.error("Google authentication failed.", error);
-        if (user && profileNeedsRole) {
-          currentUser = user;
-          toast(authErrorMessage(error));
-          showScreen("role");
-        } else {
-          showAuthError(authErrorMessage(error));
-        }
-      } finally {
-        button.disabled = false;
-      }
-    });
-    $("#demoLogin").addEventListener("click", () => {
-      showAuthMessage(t("Demo accounts are disabled. Use a Firebase account to continue."));
-    });
-    $("#adminLogin").addEventListener("click", () => {
-      setAuthMode("login");
-      showEmailForm();
-      showAuthMessage(t("Sign in with your Firebase admin email and password."));
-    });
-    $("#authForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      if (!firebaseConfigured || !auth || !db) {
-        showAuthError(t("Firebase is not configured. Follow FIREBASE_SETUP.md to connect this app."));
-        return;
-      }
-      if (authMode === "signup" && !selectedRole) {
-        showAuthError(t("Please choose an account type first."));
-        showScreen("role");
-        return;
-      }
-      const email = $("#loginEmail").value.trim();
+    $("#loginBack").addEventListener("click", () => showScreen("language"));
+    $("#loginSubmit").addEventListener("click", () => {
+      const username = $("#loginName").value;
       const password = $("#loginPassword").value;
-      const displayName = $("#loginName").value.trim();
-      const submit = $("#loginSubmit");
-      submit.disabled = true;
-      $("#authNotice").classList.remove("error");
-      $("#authNotice").textContent = "";
-      try {
-        let user;
-        if (authMode === "signup") {
-          const credential = await createUserWithEmailAndPassword(auth, email, password);
-          user = credential.user;
-          await updateProfile(user, { displayName });
-          await saveProfile(user, selectedRole, displayName);
-          await recordAuthEvent(user, "sign_up", "password");
-          openApp(selectedRole);
-        } else {
-          const credential = await signInWithEmailAndPassword(auth, email, password);
-          user = credential.user;
-          const profileSnapshot = await getDoc(doc(db, "users", user.uid));
-          if (!profileSnapshot.exists() && !selectedRole) {
-            currentUser = user;
-            showScreen("role");
-            return;
-          }
-          const role = profileSnapshot.exists()
-            ? profileSnapshot.data().role
-            : selectedRole;
-          if (!["worker", "consumer", "admin"].includes(role)) {
-            throw new Error("Account profile has an invalid role. Contact an administrator.");
-          }
-          if (!profileSnapshot.exists()) await saveProfile(user, role);
-          await recordAuthEvent(user, "sign_in", "password");
-          openApp(role);
-        }
-        $("#authForm").reset();
-      } catch (error) {
-        console.error("Firebase authentication failed.", error);
-        if (currentUser && authMode === "signup") {
-          toast(authErrorMessage(error));
-          showScreen("role");
-        } else {
-          showAuthError(authErrorMessage(error));
-        }
-      } finally {
-        submit.disabled = false;
+      if (!username.trim() || !password.trim()) {
+        toast(t("Please enter a username and password."));
+        return;
       }
+      if (username === "MRT_ADMINS" || password === "ADMINISTRATOR") {
+        if (username === "MRT_ADMINS" && password === "ADMINISTRATOR") {
+          $("#loginName").value = "";
+          $("#loginPassword").value = "";
+          openApp("admin");
+        } else {
+          toast(t("Invalid admin username or password."));
+        }
+        return;
+      }
+      $("#loginName").value = "";
+      $("#loginPassword").value = "";
+      showScreen("role");
     });
 
     let buttonAudioContext;
@@ -1434,30 +992,13 @@
       setReturnAfterLanguage("app");
       showScreen("language");
     });
-    $("#logoutBtn").addEventListener("click", async () => {
-      if (!auth) {
-        showScreen("login");
-        return;
-      }
-      const signedOutRole = currentRole;
-      try {
-        await signOut(auth);
-        $("#authForm").reset();
-        $("#authForm").hidden = true;
-        $("#emailLogin").setAttribute("aria-expanded", "false");
-        $("#loginPassword").type = "password";
-        setAuthMode("login");
-        selectedRole = signedOutRole === "consumer" ? "consumer" : "worker";
-        localStorage.setItem("bossPagawaSelectedRole", selectedRole);
-        $("#loginRoleName").textContent = selectedRole === "worker" ? "MANGGAGAWA" : "NAGPAPAGAWA";
-        activeView = "";
-        currentRole = "";
-        setReturnAfterLanguage("login");
-        showScreen("login");
-      } catch (error) {
-        console.error("Unable to sign out.", error);
-        toast(authErrorMessage(error));
-      }
+    $("#logoutBtn").addEventListener("click", () => {
+      $("#loginName").value = "";
+      $("#loginPassword").value = "";
+      activeView = "";
+      currentRole = "";
+      setReturnAfterLanguage("login");
+      showScreen("login");
     });
 
     function openApp(role) {
@@ -1651,38 +1192,6 @@
       bindCommonActions();
     }
 
-    if (auth && db) {
-      onAuthStateChanged(auth, async user => {
-        currentUser = user;
-        try {
-          if (user) {
-            const profileSnapshot = await getDoc(doc(db, "users", user.uid));
-            const role = profileSnapshot.exists() ? profileSnapshot.data().role : "";
-            if (["worker", "consumer", "admin"].includes(role)) {
-              currentRole = role;
-              selectedRole = role === "admin" ? "" : role;
-              if (role !== "admin") localStorage.setItem("bossPagawaSelectedRole", role);
-            } else {
-              currentRole = "";
-              showScreen("role");
-            }
-          } else {
-            currentRole = "";
-          }
-        } catch (error) {
-          console.error("Unable to load the signed-in user's profile.", error);
-          authLoadFailed = true;
-          currentUser = null;
-          showAuthError(t("Could not load your account profile. Check your connection and try again."));
-          showScreen("login");
-        } finally {
-          resolveAuthReady();
-        }
-      });
-    } else {
-      resolveAuthReady();
-    }
-
     function renderAdmin() {
       renderNav([
         { icon: "⌂", label: "Home", view: "adminHome" },
@@ -1836,7 +1345,5 @@
       $("#adminLogout")?.addEventListener("click", () => $("#logoutBtn").click());
     }
   </script>
-
 </body>
 </html>
-
